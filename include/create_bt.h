@@ -1,0 +1,16 @@
+#include <stdio.h>
+#include <time.h>
+#include <stdlib.h>
+
+typedef struct Node {
+    int val;
+    struct Node *left, *right;
+} node_t;
+
+int qfun(const void *first, const void *second);
+
+node_t *create_bt(node_t ***nodes, int *n);
+node_t *get_node(int val);
+void freetree(node_t *root);
+void inorder(node_t *root);
+void printnodes(node_t *nodes[], int n);
