@@ -4,15 +4,16 @@
 #include <string.h>
 
 #include "../include/util.h"
+#include "../include/bt.h"
 
-#define EXTENSION ".cf"
+#define EXTENSION ".cz"
 
 int main(int argc, char **argv)
 {
     if (argc < 2) {
         fprintf(stderr, "Usage: %s file <file>..\n", argv[0]);
     }
-    int err_code = 0;
+    int err_code = 0, size = T_CHARS;
     char *file;
     for (int i = 1; i < argc; i++) {
         file = argv[i];
@@ -20,10 +21,20 @@ int main(int argc, char **argv)
             fprintf(stderr, "Path length exceeded!\n");
             continue;
         }
-
-        if (setup(file) != 0)
+        // Setup the frequency map by reading the file.
+        node_t **freqmap = setup(file);
+        if (freqmap == NULL) {
+            fprintf(stderr, "Frequency Map Init Failed!\n");
             continue;
-
+        }
+        // Create the huffman tree.
+        node_t *bt_root = create_bt(&freqmap, &size);
+        if (bt_root == NULL) {
+            fprintf(stderr, "Huffman Tree Creation Failed!\n");
+            free(freqmap);
+            continue;
+        }
+        // Compressing the file
         char *cmf = calloc(PATH_MAX, sizeof(char));
         if (cmf == NULL) {
             // NOTE: Stack alloc.
@@ -52,6 +63,8 @@ int main(int argc, char **argv)
         }
         // Free resources.
         free(cmf);
+        freetree(bt_root);
+        free(freqmap);
     }
     return 0;
 }

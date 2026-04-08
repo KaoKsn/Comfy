@@ -6,14 +6,16 @@
 #include <string.h>
 #include <unistd.h>
 
-#define T_CHARS 26
+#include "./bt.h"
+
+#define T_CHARS 128
 
 #define SUCCESS 0
 #define FILE_NULL 1
 #define CREAT_ERR 2
 #define WRITE_ERR 3
 
-int setup(char *file);
+node_t **setup(char *file);
 int compress(char *cfile);
 
 

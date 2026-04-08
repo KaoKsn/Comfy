@@ -1,24 +1,32 @@
 #include "../include/util.h"
 
 // Setup for compression.
-int setup(char *file)
+node_t **setup(char *file)
 {
-    int buff, fd;
+    int ch = 0, fd;
     fd = open(file, O_RDONLY , 0644);
     if (fd < 0) {
         fprintf(stderr, "%s: ", file);
         perror("open");
-        return errno;
+        return NULL;
     }
-    int freq[T_CHARS];
-    memset(freq, 0, sizeof(freq));
-
-    if (read(fd, &buff, sizeof(char)) != 1) {
-        perror("read");
-        return errno;
+    // Create the character frequency map.
+    node_t **freqmap = calloc(T_CHARS, sizeof(node_t *));
+    if (freqmap == NULL)
+        return NULL;
+    for (int i = 0; i < T_CHARS; i++) {
+        freqmap[i] = get_node(i);
+        if (freqmap[i] == NULL) {
+            for (int j = 0; j < i; j++)
+                free(freqmap[j]);
+            free(freqmap);
+            return NULL;
+        }
     }
-    freq[buff]++;
-    return 0;
+    // Populate the character frequency map.
+    while (read(fd, &ch, sizeof(char)) == sizeof(char))
+        freqmap[ch]->freq++;
+    return freqmap;
 }
 
 // Compress the contents of the file with huffman algo.

@@ -1,5 +1,6 @@
 #include "../include/bt.h"
 
+// Quick Sort compare function.
 int qfun(const void *first, const void *second) {
     const node_t *a = *(node_t **)first, *b = *(node_t **)second;
     if (a->freq > b->freq)
@@ -9,52 +10,24 @@ int qfun(const void *first, const void *second) {
     else
         return 0;
 }
-int main(int argc, char **argv) {
-    int n;
-    srand(time(NULL));
-    if (argc == 1)
-        n = 26;
-    else
-        n = atoi(argv[1]);
-    node_t **nodes = calloc(n, sizeof(node_t *));
-    if (nodes == NULL)
-        return 1;
-    for (int i = 0; i < n; i++) {
-        nodes[i] = get_node(rand() % 50 + 1, 'a' + i);
-        if (nodes[i] == NULL) {
-            for (int j = 0; j < i; j++)
-                free(nodes[j]);
-            return 1;
-        }
-    }
-    // Create the huffman tree.
-    node_t *root = create_bt(&nodes, &n);
-
-    printf("Inorder:\t");
-    inorder(root);
-    printf("\n");
-    freetree(root);
-    free(nodes);
-    return 0;
-}
 
 // Print the values in each node.
-void printnodes(node_t *nodes[], int n)
+void printnodes(node_t *nodes[], int start, int end)
 {
-    for (int i = 0; i < n; i++) {
+    for (int i = start; i < end; i++) {
         if (nodes[i]) {
-            printf("%d\t", nodes[i]->freq);
+            printf("%c occurs %d times\n", nodes[i]->ch, nodes[i]->freq);
         }
     }
     printf("\n");
 }
 
 // Create a node.
-node_t *get_node(int freq, char ch) {
+node_t *get_node(char ch) {
     node_t *node = malloc(sizeof(node_t));
     if (node == NULL)
         return NULL;
-    node->freq = freq;
+    node->freq = 0;
     node->ch = ch;
     node->left = node->right = NULL;
     return node;
@@ -101,7 +74,7 @@ node_t *create_bt(node_t ***nodes, int *n) {
     return (*nodes)[0];
 }
 
-void freenodes(node_t *nodes[], int n) {
+void freenodelist(node_t *nodes[], int n) {
     if (nodes) {
         for (int i = 0; i < n; i++)
             free(nodes[i]);
