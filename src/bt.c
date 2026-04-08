@@ -1,4 +1,4 @@
-#include "../include/create_bt.h"
+#include "../include/bt.h"
 
 int qfun(const void *first, const void *second) {
     const node_t *a = *(node_t **)first, *b = *(node_t **)second;
