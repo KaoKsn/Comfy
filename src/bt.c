@@ -14,10 +14,11 @@ int qfun(const void *first, const void *second) {
 // Print the values in each node.
 void printnodes(node_t *nodes[], int start, int end)
 {
+    if (start < 0 || end > 128)
+        return;
     for (int i = start; i < end; i++) {
-        if (nodes[i]) {
+        if (nodes[i])
             printf("%c occurs %d times\n", nodes[i]->ch, nodes[i]->freq);
-        }
     }
     printf("\n");
 }

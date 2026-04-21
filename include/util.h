@@ -8,7 +8,7 @@
 
 #include "./bt.h"
 
-#define T_CHARS 128
+#define MAP_SIZE 128
 
 #define SUCCESS 0
 #define FILE_NULL 1
@@ -17,7 +17,3 @@
 
 node_t **setup(char *file);
 int compress(char *cfile);
-
-
-
-

@@ -11,10 +11,10 @@ node_t **setup(char *file)
         return NULL;
     }
     // Create the character frequency map.
-    node_t **freqmap = calloc(T_CHARS, sizeof(node_t *));
+    node_t **freqmap = calloc(MAP_SIZE, sizeof(node_t *));
     if (freqmap == NULL)
         return NULL;
-    for (int i = 0; i < T_CHARS; i++) {
+    for (int i = 0; i < MAP_SIZE; i++) {
         freqmap[i] = get_node(i);
         if (freqmap[i] == NULL) {
             for (int j = 0; j < i; j++)
@@ -38,7 +38,7 @@ int compress(char *cfile)
 
         // Perform compression.
         char *msg = "hello, world\n";
-        if (write(fd, msg, strlen(msg) * sizeof(char)) != strlen(msg)) {
+        if ((size_t)write(fd, msg, strlen(msg) * sizeof(char)) != strlen(msg)) {
             close(fd);
             return WRITE_ERR;
         }

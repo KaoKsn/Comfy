@@ -13,7 +13,7 @@ int main(int argc, char **argv)
     if (argc < 2) {
         fprintf(stderr, "Usage: %s file <file>..\n", argv[0]);
     }
-    int err_code = 0, size = T_CHARS;
+    int err_code = 0, size = MAP_SIZE;
     char *file;
     for (int i = 1; i < argc; i++) {
         file = argv[i];
@@ -25,6 +25,8 @@ int main(int argc, char **argv)
         node_t **freqmap = setup(file);
         if (freqmap == NULL) {
             fprintf(stderr, "Frequency Map Init Failed!\n");
+            if (i == argc - 1)
+                return 1;
             continue;
         }
         // Create the huffman tree.
